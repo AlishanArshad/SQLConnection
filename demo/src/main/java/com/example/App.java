@@ -1,6 +1,8 @@
 package com.example;
+
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.sql.PreparedStatement;
 import java.sql.SQLException;
 
 public class App {
@@ -10,15 +12,15 @@ public class App {
         String user = "root";
         String password = "1234";
 
-
- try (Connection conn = DriverManager.getConnection(url, user, password)) {
+        try (Connection conn = DriverManager.getConnection(url, user, password)) {
             System.out.println("Connection successful!");
-            insertStudent(conn);
-            updateStudent(conn);
-            getStudentsByMajor(conn);
-            callGetStudentsByMajor(conn);
-            callGetAverageGPA(conn);
-            insertStudentWithGeneratedKey(conn);
+            insertBook(conn);
+            readAllBooks(conn);
+            readBooksByGenre(conn);
+            paginateBooks(conn);
+            updateBookPrice(conn);
+            deleteBooksByGenre(conn);
+            callAddBookProcedure(conn);
             simulateSQLError(conn);
             System.out.println("------------------------");
             System.out.println("Finish!");
@@ -26,30 +28,53 @@ public class App {
             e.printStackTrace();
         }
     }
-    public static void insertStudent(Connection conn) throws SQLException {
-        System.out.println("------------------------");
-        System.out.println("Insert data into the Students table");
+
+public static void insertBook(Connection conn) throws SQLException {
+    System.out.println("------------------------");
+    System.out.println("Inserting a book using PreparedStatement");
+    try (PreparedStatement ps = conn.prepareStatement(
+            "INSERT INTO books (Title, Author, Price, Genre, PublicationDate, PublisherID) VALUES (?, ?, ?, ?, ?, ?)")) {
+        ps.setString(1, "Advanced Java");
+        ps.setString(2, "Jane Doe");
+        ps.setDouble(3, 45.99);
+        ps.setString(4, "Programming");
+        ps.setDate(5, java.sql.Date.valueOf("2023-01-10"));
+        ps.setInt(6, 1);
+        int rows = ps.executeUpdate();
+        System.out.println("Rows inserted: " + rows);
     }
-    public static void updateStudent(Connection conn) throws SQLException {
+}
+
+    public static void readAllBooks(Connection conn) throws SQLException {
         System.out.println("------------------------");
-        System.out.println("Update Students with GPA of 3.9 and name of Alice");
+        System.out.println("Read all books");
     }
-    public static void getStudentsByMajor(Connection conn) throws SQLException {
+
+    public static void readBooksByGenre(Connection conn) throws SQLException {
         System.out.println("------------------------");
-        System.out.println("Get all students with major of Computer Science");
+        System.out.println("Read books by genre");
     }
-    public static void callGetStudentsByMajor(Connection conn) throws SQLException {
+
+    public static void paginateBooks(Connection conn) throws SQLException {
         System.out.println("------------------------");
-        System.out.println("Calling stored procedure GetStudentsByMajor");
+        System.out.println("Paginate books by price");
     }
-    public static void callGetAverageGPA(Connection conn) throws SQLException {
+
+    public static void updateBookPrice(Connection conn) throws SQLException {
         System.out.println("------------------------");
-        System.out.println("Calling stored procedure GetAverageGPA");
+        System.out.println("Update book price");
     }
-    public static void insertStudentWithGeneratedKey(Connection conn) throws SQLException {
+
+    public static void deleteBooksByGenre(Connection conn) throws SQLException {
         System.out.println("------------------------");
-        System.out.println("Insert student and retrieve generated key");
+        System.out.println("Delete books by genre");
     }
+
+    public static void callAddBookProcedure(Connection conn) throws SQLException {
+        System.out.println("------------------------");
+        System.out.println("Calling stored procedure AddBook");
+    }
+
     public static void simulateSQLError(Connection conn) {
         System.out.println("------------------------");
         System.out.println("Simulating SQL Error");
